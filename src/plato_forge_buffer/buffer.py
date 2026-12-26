@@ -129,7 +129,7 @@ class ForgeBuffer:
             return False
         if self.overflow_policy == BufferOverflowPolicy.DROP_OLDEST:
             # Find oldest entry (lowest priority, oldest timestamp)
-            oldest = min(self._heap, key=lambda e: (e.priority, -e.timestamp))
+            oldest = min(self._heap, key=lambda e: (e.priority, e.timestamp))
             self.remove(oldest.id)
             return True
         elif self.overflow_policy == BufferOverflowPolicy.DROP_LOWEST:
